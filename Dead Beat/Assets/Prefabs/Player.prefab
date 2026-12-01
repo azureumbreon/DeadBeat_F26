@@ -49,6 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2daa28ab180cd6f44a3c26a3f88a298c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
+  playerAnim: {fileID: 1408359172572401964}
   positions:
   - {fileID: 0}
   - {fileID: 0}
