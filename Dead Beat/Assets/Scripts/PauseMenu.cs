@@ -1,12 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Audio;
-using UnityEngine.UI;
+//using UnityEngine.UI;
 
 public class Pause : MonoBehaviour
 {
     public GameObject menu;
-    public Slider MasterVolume;
+   // public Slider MasterVolume;
     public AudioMixer MainAudioMixer;
     void Update()
     {
@@ -32,8 +32,8 @@ public class Pause : MonoBehaviour
         UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
     }
 
-    public void ChangeMasterVolume()
+    /*public void ChangeMasterVolume()
     {
         MainAudioMixer.SetFloat("MasterVolume", MasterVolume.value);
-    }
+    }*/
 }
