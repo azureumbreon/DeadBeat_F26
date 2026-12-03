@@ -49,6 +49,7 @@ public class TutorialManager : MonoBehaviour
         enemyPanel2.SetActive(false);
         enemyPanel.SetActive(true);
         herFacePanel.SetActive(false);
+        herFacePanel2.SetActive(false);
         textTMP.SetActive(false);
 
         yield return new WaitForSeconds(.75f);
@@ -56,6 +57,7 @@ public class TutorialManager : MonoBehaviour
         blackBackground.SetActive(true);
         enemyPanel.SetActive(false);
         herFacePanel.SetActive(false);
+        herFacePanel2.SetActive(false);
         textTMP.SetActive(false);
         yield return new WaitForSeconds(.75f);
 
