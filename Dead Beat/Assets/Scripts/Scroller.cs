@@ -7,12 +7,12 @@ Handles moving the environment towards the player
 */
 using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
 
 public class Scroller : MonoBehaviour
 {
     //singleton variable
     public static Scroller instance;
-
 
     //track spawning variables
     public float speed = 10f;
@@ -91,7 +91,9 @@ public class Scroller : MonoBehaviour
     }
 
     //adds the obstacle to list of obstacles to be spawned
-    public void AddObstacle(GameObject obstacle, float second, trackPosition order){
+    public void AddObstacle(GameObject obstacle, float beat, trackPosition order, bool count=false){
+        //convert beat into second
+        float second = (beat * 0.4285714285714286f) + 0.5f - 0.88f;
         //converst second into a distance and then a location
         float distance = second * speed;
         float fromStart = distance - (tiles[0].transform.position.x - pivotOffset);
