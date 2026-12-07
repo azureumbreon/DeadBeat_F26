@@ -137,7 +137,7 @@ public class GameManager : MonoBehaviour
         Scroller.instance.AddObstacle(dodgeBoxPrefab, 41f, right);
         Scroller.instance.AddObstacle(dodgeBoxPrefab, 42.6666666666f, left);
         Scroller.instance.AddObstacle(dodgeBoxPrefab, 43.6666666666f, left);
-        Scroller.instance.AddObstacle(dodgeBoxPrefab, 43.6666666666f, middle);
+        Scroller.instance.AddObstacle(slideBoxPrefab, 43.6666666666f, middle);
 
         Scroller.instance.AddObstacle(dodgeBoxPrefab, 49f, right);
         Scroller.instance.AddObstacle(dodgeBoxPrefab, 50.6666666666f, right);
@@ -154,7 +154,7 @@ public class GameManager : MonoBehaviour
         Scroller.instance.AddObstacle(dodgeBoxPrefab, 57f, right);
         Scroller.instance.AddObstacle(dodgeBoxPrefab, 58.6666666666f, left);
         Scroller.instance.AddObstacle(dodgeBoxPrefab, 59.6666666666f, left);
-        Scroller.instance.AddObstacle(dodgeBoxPrefab, 59.6666666666f, middle);
+        Scroller.instance.AddObstacle(slideBoxPrefab, 59.6666666666f, middle);
 
         Scroller.instance.AddObstacle(dodgeBoxPrefab, 65f, right);
         Scroller.instance.AddObstacle(dodgeBoxPrefab, 66.6666666666f, right);
@@ -186,7 +186,7 @@ public class GameManager : MonoBehaviour
         //Scroller.instance.AddObstacle(jumpBoxPrefab, 72.6666666666f, middle);
         //Scroller.instance.AddObstacle(jumpBoxPrefab, 72.6666666666f, left);
         //Scroller.instance.AddObstacle(jumpBoxPrefab, 72.6666666666f, right);
-        Scroller.instance.AddObstacle(dodgeBoxPrefab, 80f, left);
+        Scroller.instance.AddObstacle(slideBoxPrefab, 80f, left);
 
         Scroller.instance.AddObstacle(jumpBoxPrefab, 83f, middle);
         Scroller.instance.AddObstacle(jumpBoxPrefab, 83f, left);
@@ -212,9 +212,9 @@ public class GameManager : MonoBehaviour
         Scroller.instance.AddObstacle(jumpBoxPrefab, 99f, left);
         Scroller.instance.AddObstacle(jumpBoxPrefab, 99f, right);
 
-        Scroller.instance.AddObstacle(jumpBoxPrefab, 105f, middle);
-        Scroller.instance.AddObstacle(jumpBoxPrefab, 105f, left);
-        Scroller.instance.AddObstacle(jumpBoxPrefab, 105f, right);
+        Scroller.instance.AddObstacle(slideBoxPrefab, 104f, middle);
+        Scroller.instance.AddObstacle(jumpBoxPrefab, 104f, left);
+        Scroller.instance.AddObstacle(jumpBoxPrefab, 104f, right);
 
         //Scroller.instance.AddObstacle(slideBoxPrefab, 12, middle);
         //Scroller.instance.AddObstacle(slideBoxPrefab, 16, right);
