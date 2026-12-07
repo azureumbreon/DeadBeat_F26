@@ -7,11 +7,14 @@ Handles moving the environment towards the player
 */
 using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
 
 public class Scroller : MonoBehaviour
 {
-    
-    //variables
+    //singleton variable
+    public static Scroller instance;
+
+    //track spawning variables
     public float speed = 10f;
     public Transform despawnPOS;
     private const float trackLength = 14f; //length of an individual track
@@ -20,6 +23,9 @@ public class Scroller : MonoBehaviour
     public List<TrackTile> tiles = new List<TrackTile>();
     public TrackTile trackPrefab;
     private int nextIndex = 0;
+
+    //music variables
+    private float lastSongTime;
 
     //structure that will hold an obstacle that needs to be spawn
     private struct PendingObstacle {
@@ -31,36 +37,63 @@ public class Scroller : MonoBehaviour
     //holds all obstacles that need to be spawned
     private Dictionary<int, List<PendingObstacle>> pending = new Dictionary<int, List<PendingObstacle>>();
 
-    void Start(){
-        for(int i = 0; i < tiles.Count; i++){
-            SetUpTile(tiles[i]);
+    void Awake()
+    {
+        if (instance == null)
+            {
+                instance = this;
+                DontDestroyOnLoad(this.gameObject);
+            }
+        else
+        {
+            Destroy(this.gameObject);
         }
+    }
+
+    void Start(){
+        
     }
 
     // Update is called once per frame
     void Update()
     {
+        if(GameManager.instance.GetInGame() == true){
+            //how much the song has played since the last frame
+            float songTime = GameManager.instance.songTime;
+            float moveDist = (songTime - lastSongTime) * speed;
+            lastSongTime = songTime;
 
-        for (int i = tiles.Count - 1; i >= 0; i--){
-            TrackTile tile = tiles[i];
+            for (int i = tiles.Count - 1; i >= 0; i--){
+                TrackTile tile = tiles[i];
 
-            //moves toward the player
-            tile.transform.Translate(Vector3.left * speed * Time.deltaTime);
+                //moves toward the player
+                tile.transform.Translate(Vector3.left * moveDist);
 
-            //checks if a tile has reached the despawn point
-            //if it has, start its despawn, remove it from the list, and add a new one after the last tile
-            if(tile.transform.position.x <= despawnPOS.position.x){
-                tile.StartDespawn();
-                tiles.RemoveAt(i);
-                TrackTile temp = Instantiate(trackPrefab, new Vector3(tiles[tiles.Count - 1].transform.position.x + trackLength, 0, 0), Quaternion.identity);
-                SetUpTile(temp);
-                tiles.Add(temp);
+                //checks if a tile has reached the despawn point
+                //if it has, start its despawn, remove it from the list, and add a new one after the last tile
+                if(tile.transform.position.x <= despawnPOS.position.x){
+                    tile.StartDespawn();
+                    tiles.RemoveAt(i);
+                    TrackTile temp = Instantiate(trackPrefab, new Vector3(tiles[tiles.Count - 1].transform.position.x + trackLength, 0, 0), Quaternion.identity);
+                    SetUpTile(temp);
+                    tiles.Add(temp);
+                }
             }
         }
     }
 
+    //sets up the starting tiles when the game is first loaded
+    public void SetUpStartingTiles(){
+        lastSongTime = 0f; //reset song timer
+        for(int i = 0; i < tiles.Count; i++){
+            SetUpTile(tiles[i]);
+        }
+    }
+
     //adds the obstacle to list of obstacles to be spawned
-    public void AddObstacle(GameObject obstacle, float second, trackPosition order){
+    public void AddObstacle(GameObject obstacle, float beat, trackPosition order, bool count=false){
+        //convert beat into second
+        float second = (beat * 0.4285714285714286f) + 0.5f - 0.88f;
         //converst second into a distance and then a location
         float distance = second * speed;
         float fromStart = distance - (tiles[0].transform.position.x - pivotOffset);
