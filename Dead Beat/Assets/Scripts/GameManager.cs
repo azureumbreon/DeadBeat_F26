@@ -260,12 +260,12 @@ public class GameManager : MonoBehaviour
 
     public void WonGame()
     {
-        //SceneManager.LoadScene("");
+        SceneManager.LoadScene("WinScene");
     }
 
     public void LostGame()
     {
-        //SceneManager.LoadScene("");
+        SceneManager.LoadScene("LoseScene");
     }
     
     //getters
