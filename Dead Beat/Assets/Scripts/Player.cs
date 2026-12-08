@@ -13,6 +13,8 @@ using System.Collections;
 public class Player : MonoBehaviour
 {
 
+    [SerializeField] Animator playerAnim;
+
     //track POS variables - left = 0, middle = 1, right = 2
     public Transform[] positions = new Transform[3];
     private Vector3 targetPOS;
@@ -25,6 +27,7 @@ public class Player : MonoBehaviour
     private bool isSliding = false;
     public float slamSpeed = 10f;
     private Coroutine slideRoutine;
+    private CapsuleCollider playerHitbox;
 
     //jumping variables
     private bool isJumping = false;
@@ -45,6 +48,7 @@ public class Player : MonoBehaviour
     void Start()
     {
         targetPOS = PosToVector3(positions[index]);
+        playerHitbox = GetComponent<CapsuleCollider>();
     }
 
     // Update is called once per frame
@@ -60,7 +64,7 @@ public class Player : MonoBehaviour
         pos.y += velocityY *Time.deltaTime;
 
         //makes it so the player doesn't fall below the floor
-        float floorY = isSliding ? 0.5f : groundY;
+        float floorY = groundY;
         if(pos.y < floorY){
             pos.y = floorY;
             velocityY = 0;
@@ -118,6 +122,7 @@ public class Player : MonoBehaviour
         isSliding = false;
         isJumping = true;
         velocityY = jumpForce;
+        playerAnim.SetTrigger("Jump");
     }
 
     //makes the player slide
@@ -128,18 +133,23 @@ public class Player : MonoBehaviour
 
     //rotates and lowers the player to simulate sliding
     private IEnumerator Slide(){
-        transform.localEulerAngles = new Vector3(0, 0, 90);
-        targetPOS.y = 0.5f;
+        //transform.localEulerAngles = new Vector3(0, 0, 90);
+        //targetPOS.y = 0.5f;
+        playerHitbox.height = 0.5f;
+        playerHitbox.center = new Vector3(0,-0.5f,0);
         isSliding = true;
         float endTime = GameManager.instance.songTime + 1f;
         if (isJumping){ //makes the player fall faster if sliding when jumping
             velocityY = Mathf.Min(velocityY, -slamSpeed);
         }
+        playerAnim.SetTrigger("Slide");
         //ends the slide when 1 second is over or if the player cancels the slide
         yield return new WaitUntil(() => GameManager.instance.songTime >= endTime || !isSliding);
         isSliding = false;
-        transform.localEulerAngles = new Vector3(0, 0, 0);
-        targetPOS.y = 1f;
+        playerHitbox.height = 2;
+        playerHitbox.center = new Vector3(0, 0, 0);
+        //transform.localEulerAngles = new Vector3(0, 0, 0);
+        //targetPOS.y = 1f;
     }
 
     //helper method to turn a transform pos into a Vector3
