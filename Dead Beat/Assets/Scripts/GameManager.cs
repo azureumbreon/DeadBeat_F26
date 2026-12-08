@@ -70,6 +70,11 @@ public class GameManager : MonoBehaviour
         if (inGame)
         {
             vignette.intensity.value = Mathf.Lerp(vignette.intensity.value, targetIntensity, vignetteSpeed * Time.deltaTime);
+
+            if (!music.isPlaying)
+            {
+                WonGame();
+            }
         }
     }
 
@@ -251,6 +256,16 @@ public class GameManager : MonoBehaviour
         paused = false;
         inGame = false;
         music.Stop();
+    }
+
+    public void WonGame()
+    {
+        //SceneManager.LoadScene("");
+    }
+
+    public void LostGame()
+    {
+        //SceneManager.LoadScene("");
     }
     
     //getters
