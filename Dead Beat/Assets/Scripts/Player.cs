@@ -165,7 +165,15 @@ public class Player : MonoBehaviour
             regenCountdown = GameManager.instance.songTime + regenTime;
             GameManager.instance.AdjustCamera(currentDamage);
             GameManager.instance.ShakeCamera();
+
+            if(currentDamage > maxDamage)
+                GameOver();
         }
+    }
+
+    private void GameOver()
+    {
+        GameManager.instance.LostGame();
     }
     
 
