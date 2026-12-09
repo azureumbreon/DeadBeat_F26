@@ -677,7 +677,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1388568855}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f644c7f3503d9804fa53d7829b49efb0, type: 3}
+  m_Script: {fileID: 11500000, guid: 23c776eff37b9e343b7c1c064c2bcfdd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WinScreen
   restartButton: {fileID: 257364700}

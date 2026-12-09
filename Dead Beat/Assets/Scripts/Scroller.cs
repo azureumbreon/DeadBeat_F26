@@ -39,15 +39,7 @@ public class Scroller : MonoBehaviour
 
     void Awake()
     {
-        if (instance == null)
-            {
-                instance = this;
-                DontDestroyOnLoad(this.gameObject);
-            }
-        else
-        {
-            Destroy(this.gameObject);
-        }
+        instance = this;
     }
 
     void Start(){
@@ -93,7 +85,7 @@ public class Scroller : MonoBehaviour
     //adds the obstacle to list of obstacles to be spawned
     public void AddObstacle(GameObject obstacle, float beat, trackPosition order, bool count=false){
         //convert beat into second
-        float second = (beat * 0.4285714285714286f) + 0.5f - 0.88f;
+        float second = (beat * 0.4285714285714286f) + 1f - 0.88f;
         //converst second into a distance and then a location
         float distance = second * speed;
         float fromStart = distance - (tiles[0].transform.position.x - pivotOffset);
