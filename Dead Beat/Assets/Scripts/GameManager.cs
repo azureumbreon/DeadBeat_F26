@@ -47,20 +47,10 @@ public class GameManager : MonoBehaviour
     private float[] intensityValues = {0.25f, 0.4f, 0.5f, 0.6f};
     private float targetIntensity;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
+        instance = this;
         impulseSource = GetComponent<CinemachineImpulseSource>();
-
-        if (instance == null)
-            {
-                instance = this;
-                DontDestroyOnLoad(this.gameObject);
-            }
-        else
-        {
-            Destroy(this.gameObject);
-        }
     }
 
     // Update is called once per frame
@@ -71,7 +61,7 @@ public class GameManager : MonoBehaviour
         {
             vignette.intensity.value = Mathf.Lerp(vignette.intensity.value, targetIntensity, vignetteSpeed * Time.deltaTime);
 
-            if (!music.isPlaying)
+            if (!paused && music.clip != null && songTime >= music.clip.length)
             {
                 WonGame();
             }
@@ -93,8 +83,11 @@ public class GameManager : MonoBehaviour
             vignette.intensity.value = intensityValues[0];
 
             //start the song
-            songStartDsp = AudioSettings.dspTime + 0.5; //adds a small delay to make sure the audio is ready
-            music.PlayScheduled(songStartDsp);
+            // songStartDsp = AudioSettings.dspTime + 0.5; //adds a small delay to make sure the audio is ready
+            // music.PlayScheduled(songStartDsp);
+            songStartDsp = AudioSettings.dspTime;
+            music.Play();
+            inGame = true;
         }
     }
 
@@ -253,6 +246,7 @@ public class GameManager : MonoBehaviour
     //handles leaving the game scene when the player dies or beats the level
     public void EndGame()
     {
+        Time.timeScale = 1f; //in case we ended from a pause state
         paused = false;
         inGame = false;
         music.Stop();
@@ -260,12 +254,14 @@ public class GameManager : MonoBehaviour
 
     public void WonGame()
     {
-        //SceneManager.LoadScene("");
+        EndGame();
+        SceneManager.LoadScene("WinScene");
     }
 
     public void LostGame()
     {
-        //SceneManager.LoadScene("");
+        EndGame();
+        SceneManager.LoadScene("LoseScene");
     }
     
     //getters
