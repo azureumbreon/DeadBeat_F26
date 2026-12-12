@@ -4,6 +4,10 @@ Date: 11/10/2026
 
 using UnityEngine;
 using System.Collections;
+<<<<<<< Updated upstream
+=======
+using TMPro; 
+>>>>>>> Stashed changes
 
 public class TutorialManager : MonoBehaviour
 {
@@ -31,6 +35,10 @@ public class TutorialManager : MonoBehaviour
     public GameObject dontHitText;
     public GameObject runText;
 
+<<<<<<< Updated upstream
+=======
+    public TextMeshProUGUI tutorialText; 
+>>>>>>> Stashed changes
     public GameObject blackBackground;
 
     [SerializeField] private GameObject tutorialTextCanvas;
@@ -43,12 +51,20 @@ public class TutorialManager : MonoBehaviour
 
     IEnumerator PlayIntroSequence()
     {
+<<<<<<< Updated upstream
        //scroller.AddObstacle(tutorialBox, 1f, left);
+=======
+        //scroller.AddObstacle(tutorialBox, 1f, left);
+>>>>>>> Stashed changes
 
         blackBackground.SetActive(true);
         enemyPanel2.SetActive(false);
         enemyPanel.SetActive(true);
         herFacePanel.SetActive(false);
+<<<<<<< Updated upstream
+=======
+        herFacePanel2.SetActive(false);
+>>>>>>> Stashed changes
         textTMP.SetActive(false);
 
         yield return new WaitForSeconds(.75f);
@@ -56,6 +72,10 @@ public class TutorialManager : MonoBehaviour
         blackBackground.SetActive(true);
         enemyPanel.SetActive(false);
         herFacePanel.SetActive(false);
+<<<<<<< Updated upstream
+=======
+        herFacePanel2.SetActive(false);
+>>>>>>> Stashed changes
         textTMP.SetActive(false);
         yield return new WaitForSeconds(.75f);
 
@@ -64,7 +84,11 @@ public class TutorialManager : MonoBehaviour
         enemyPanel2.SetActive(false);
         enemyPanel.SetActive(false);
         herFacePanel2.SetActive(true);
+<<<<<<< Updated upstream
         textTMP.SetActive(true);
+=======
+        textTMP.SetActive(false);
+>>>>>>> Stashed changes
 
         yield return new WaitForSeconds(.75f);
         herFacePanel2.SetActive(false);
@@ -72,7 +96,11 @@ public class TutorialManager : MonoBehaviour
         textTMP.SetActive(true);
 
         yield return new WaitForSeconds(.75f);
+<<<<<<< Updated upstream
         blackBackground.SetActive(false); 
+=======
+        blackBackground.SetActive(false);
+>>>>>>> Stashed changes
         herFacePanel.SetActive(false);
         textTMP.SetActive(false);
 
@@ -80,6 +108,27 @@ public class TutorialManager : MonoBehaviour
 
     IEnumerator RunTutorialSequence()
     {
+<<<<<<< Updated upstream
+=======
+        yield return new WaitForSeconds(3f);
+        tutorialText.SetText("Press A to move left");
+        yield return new WaitForSeconds(4f);
+        tutorialText.SetText("Press D to move right");
+        yield return new WaitForSeconds(3f);
+        tutorialText.SetText("Press W to Jump");
+        yield return new WaitForSeconds(3f);
+        tutorialText.SetText("Press S to Slide");
+        yield return new WaitForSeconds(3f);
+        tutorialText.SetText("Now... RUN!");
+        yield return new WaitForSeconds(4f);
+        tutorialText.SetText("");
+        yield return new WaitForSeconds(17f);
+        tutorialText.SetText("How long can you survive?");
+
+
+
+        /*
+>>>>>>> Stashed changes
         jumpText.SetActive(false);
         moveLeft.SetActive(false);
         moveRight.SetActive(false);
@@ -109,7 +158,14 @@ public class TutorialManager : MonoBehaviour
         dontHitText.SetActive(false);
         runText.SetActive(true);
         yield return new WaitForSeconds(10f);
+<<<<<<< Updated upstream
 
         UnityEngine.SceneManagement.SceneManager.LoadScene("game");
+=======
+        */
+        yield return new WaitForSeconds(10f);
+
+        //UnityEngine.SceneManagement.SceneManager.LoadScene("game");
+>>>>>>> Stashed changes
     }
 }
