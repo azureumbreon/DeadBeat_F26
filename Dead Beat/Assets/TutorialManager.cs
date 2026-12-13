@@ -87,7 +87,6 @@ public class TutorialManager : MonoBehaviour
 
     IEnumerator RunTutorialSequence()
     {
-
         yield return new WaitForSeconds(3f);
         tutorialText.SetText("Press A to move left");
         yield return new WaitForSeconds(4f);
@@ -102,10 +101,10 @@ public class TutorialManager : MonoBehaviour
         tutorialText.SetText("");
         yield return new WaitForSeconds(17f);
         tutorialText.SetText("How long can you survive?");
+        yield return new WaitForSeconds(4f);
         UnityEngine.SceneManagement.SceneManager.LoadScene("game");
 
 
-        
         yield return new WaitForSeconds(10f);
 
     }

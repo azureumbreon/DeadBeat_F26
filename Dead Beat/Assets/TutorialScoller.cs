@@ -72,6 +72,11 @@ public class TutorialScroller : MonoBehaviour
             for (int i = tiles.Count - 1; i >= 0; i--)
             {
                 TrackTile tile = tiles[i];
+                if (tile == null)
+                {
+                    tiles.RemoveAt(i);
+                    continue;
+                }
 
                 //moves toward the player
                 tile.transform.Translate(Vector3.left * moveDist);

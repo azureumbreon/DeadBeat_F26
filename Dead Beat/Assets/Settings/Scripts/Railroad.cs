@@ -26,15 +26,19 @@ public class Railroad : MonoBehaviour
     }
 
     //spawns the given obstacle at the given pos on the track
+
+    
+    
     public void SpawnObstacle(GameObject obstacle, float worldX){
-        gameController = GameObject.Find("ScriptHandler").GetComponent<TimeInputScript>();
+      //  gameController = GameObject.Find("ScriptHandler").GetComponent<TimeInputScript>();
 
         Vector3 pos = new Vector3(worldX, obstacle.transform.position.y, transform.position.z);
         GameObject newObst = Instantiate(obstacle, pos, Quaternion.identity);
         newObst.transform.SetParent(transform, true);
-        gameController.AddObstacle(newObst);
+       // gameController.AddObstacle(newObst);
     }
-
+    
+    
     //setter for track position
     public void SetOrder(trackPosition pos){
         order = pos;
