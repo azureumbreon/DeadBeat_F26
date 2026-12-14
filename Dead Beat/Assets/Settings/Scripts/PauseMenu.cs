@@ -29,7 +29,7 @@ public class Pause : MonoBehaviour
     {
         Time.timeScale = 1;
         GameManager.instance.EndGame();
-        UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+        UnityEngine.SceneManagement.SceneManager.LoadScene(0);
     }
 
     /*public void ChangeMasterVolume()
